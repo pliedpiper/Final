@@ -1,0 +1,33 @@
+<!-- Search/wndSearch.xaml -->
+<Window x:Class="CoffeeShopInvoice.Search.wndSearch"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CoffeeShopInvoice"
+        mc:Ignorable="d"
+        Title="Search For Invoice" Height="450" Width="600">
+    <Grid>
+        <ComboBox x:Name="cbInvoiceNumber" HorizontalAlignment="Left" Margin="42,45,0,0" VerticalAlignment="Top" Width="120" SelectionChanged="FilterChanged"/>
+        <Label Content="Invoice #" HorizontalAlignment="Left" Margin="42,14,0,0" VerticalAlignment="Top"/>
+
+        <ComboBox x:Name="cbInvoiceDate" HorizontalAlignment="Left" Margin="232,45,0,0" VerticalAlignment="Top" Width="120" SelectionChanged="FilterChanged"/>
+        <Label Content="Invoice Date" HorizontalAlignment="Left" Margin="232,14,0,0" VerticalAlignment="Top"/>
+
+        <ComboBox x:Name="cbInvoiceTotal" HorizontalAlignment="Left" Margin="422,45,0,0" VerticalAlignment="Top" Width="120" SelectionChanged="FilterChanged"/>
+        <Label Content="Total Charge" HorizontalAlignment="Left" Margin="422,14,0,0" VerticalAlignment="Top"/>
+
+        <DataGrid x:Name="dgInvoices" Margin="10,90,10,60" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Invoice #" Binding="{Binding InvoiceNum}" Width="100"/>
+                <DataGridTextColumn Header="Invoice Date" Binding="{Binding InvoiceDate, StringFormat=d}" Width="150"/>
+                <DataGridTextColumn Header="Total Charge" Binding="{Binding TotalCost, StringFormat=C}" Width="150"/>
+                <DataGridTextColumn Header="# of Items" Binding="{Binding NumItems}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button x:Name="btnSelect" Content="Select Invoice" HorizontalAlignment="Left" Margin="150,369,0,0" VerticalAlignment="Top" Width="120" Click="btnSelect_Click"/>
+        <Button x:Name="btnCancel" Content="Cancel" HorizontalAlignment="Left" Margin="330,369,0,0" VerticalAlignment="Top" Width="120" Click="btnCancel_Click"/>
+        <Button x:Name="btnClearSelection" Content="Clear Selection" HorizontalAlignment="Left" Margin="240,84,0,0" VerticalAlignment="Top" Width="120" Click="btnClearSelection_Click"/>
+    </Grid>
+</Window>

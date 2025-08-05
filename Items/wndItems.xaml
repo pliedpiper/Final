@@ -1,0 +1,33 @@
+<!-- Items/wndItems.xaml -->
+<Window x:Class="CoffeeShopInvoice.Items.wndItems"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CoffeeShopInvoice"
+        mc:Ignorable="d"
+        Title="Update Item Definition Table" Height="450" Width="600">
+    <Grid>
+        <DataGrid x:Name="dgItems" Margin="10,10,10,200" AutoGenerateColumns="False" CanUserAddRows="False" SelectionChanged="dgItems_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Item Code" Binding="{Binding ItemCode}" Width="100" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Item Description" Binding="{Binding ItemDesc}" Width="*" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Cost" Binding="{Binding Cost, StringFormat=C}" Width="100" IsReadOnly="True"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Label Content="Item Code:" HorizontalAlignment="Left" Margin="10,240,0,0" VerticalAlignment="Top"/>
+        <TextBox x:Name="txtItemCode" HorizontalAlignment="Left" Margin="90,244,0,0" Text="" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" MaxLength="10"/>
+
+        <Label Content="Item Desc:" HorizontalAlignment="Left" Margin="230,240,0,0" VerticalAlignment="Top"/>
+        <TextBox x:Name="txtItemDesc" HorizontalAlignment="Left" Margin="310,244,0,0" Text="" TextWrapping="Wrap" VerticalAlignment="Top" Width="200" MaxLength="50"/>
+
+        <Label Content="Cost:" HorizontalAlignment="Left" Margin="10,280,0,0" VerticalAlignment="Top"/>
+        <TextBox x:Name="txtCost" HorizontalAlignment="Left" Margin="90,284,0,0" Text="" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" PreviewTextInput="txtCost_PreviewTextInput"/>
+
+        <Button x:Name="btnAddItem" Content="Add Item" HorizontalAlignment="Left" Margin="50,350,0,0" VerticalAlignment="Top" Width="100" Click="btnAddItem_Click"/>
+        <Button x:Name="btnUpdateItem" Content="Update Item" HorizontalAlignment="Left" Margin="180,350,0,0" VerticalAlignment="Top" Width="100" Click="btnUpdateItem_Click"/>
+        <Button x:Name="btnDeleteItem" Content="Delete Item" HorizontalAlignment="Left" Margin="310,350,0,0" VerticalAlignment="Top" Width="100" Click="btnDeleteItem_Click"/>
+        <Button x:Name="btnClose" Content="Close" HorizontalAlignment="Left" Margin="440,350,0,0" VerticalAlignment="Top" Width="100" Click="btnClose_Click"/>
+    </Grid>
+</Window>
